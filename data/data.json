@@ -1,0 +1,48 @@
+{
+  "projects": [
+    {
+      "channel": 101,
+      "name": "Marquee",
+      "tagline": "Your Plex posters, your way",
+      "description": "A self-hosted web app for managing Plex posters for movies, shows, seasons and collections. Import every poster from Plex, swap in your own art or pick one from an online poster search, and Marquee sends it back to Plex and locks it.",
+      "category": "Self-hosted app",
+      "tags": ["Plex", "Posters", "Docker"],
+      "logo": "images/projects/marquee.svg",
+      "url": "https://getmarquee.now",
+      "github": "https://github.com/jeremehancock/Marquee"
+    },
+    {
+      "channel": 102,
+      "name": "Glimpse",
+      "tagline": "A window into your media library",
+      "description": "A sleek, responsive viewer for your Plex, Jellyfin or Emby library. Browse movies and shows with poster art, search, filter by genre, watch trailers and roll the dice for something random. Installs as an app on any device.",
+      "category": "Self-hosted app",
+      "tags": ["Plex", "Jellyfin", "Emby", "PWA"],
+      "logo": "images/projects/glimpse.png",
+      "url": "https://getglimpse.now",
+      "github": "https://github.com/jeremehancock/Glimpse"
+    },
+    {
+      "channel": 103,
+      "name": "Cinemetric",
+      "tagline": "Ask Claude about your Plex server",
+      "description": "Claude skills for your Plex server. Ask about your library and get plain-English reports: what you have, how much space it uses, what quality it's in, who's watching, what's missing and what needs tidying up. Every skill is read-only.",
+      "category": "Claude skills",
+      "tags": ["Plex", "Claude Code", "Reports"],
+      "logo": "images/projects/cinemetric.svg",
+      "url": "https://cinemetric.dev",
+      "github": "https://github.com/jeremehancock/cinemetric"
+    },
+    {
+      "channel": 104,
+      "name": "Episodarr",
+      "tagline": "Plex episode numbers that match Sonarr",
+      "description": "A small Docker container that gives Plex your TV episode numbering straight from Sonarr, so the file Sonarr calls S10E11 is the episode Plex shows as S10E11, with the right title and summary.",
+      "category": "Plex metadata provider",
+      "tags": ["Plex", "Sonarr", "Docker"],
+      "logo": "images/projects/episodarr.svg",
+      "url": "https://episodarr.tvtime.dev",
+      "github": "https://github.com/jeremehancock/Episodarr"
+    }
+  ]
+}

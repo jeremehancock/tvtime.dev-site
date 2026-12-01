@@ -1,0 +1,1024 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>tvtime.dev · Media projects</title>
+  <meta name="description" content="One place for my media projects: Marquee, Glimpse, Cinemetric and Episodarr.">
+  <meta name="theme-color" content="#0a0d18">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <style>
+    :root {
+      --bg: #0a0d18;
+      --bg-2: #10152a;
+      --panel: #131a33;
+      --panel-2: #1a2244;
+      --line: #263160;
+      --text: #eef0ff;
+      --muted: #9aa3cc;
+      --cyan: #4fe3e0;
+      --pink: #ff4f8b;
+      --lime: #b6f35c;
+      --radius: 14px;
+      --mono: ui-monospace, "SF Mono", "Cascadia Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+      --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body { margin: 0; }
+
+    body {
+      min-height: 100vh;
+      font-family: var(--sans);
+      color: var(--text);
+      background:
+        radial-gradient(1200px 600px at 15% -10%, rgba(79, 227, 224, 0.12), transparent 60%),
+        radial-gradient(900px 500px at 110% 10%, rgba(255, 79, 139, 0.12), transparent 60%),
+        var(--bg);
+      line-height: 1.5;
+    }
+
+    /* Faint scanlines over the whole page. */
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background: repeating-linear-gradient(to bottom, rgba(255, 255, 255, 0.02) 0 1px, transparent 1px 3px);
+      z-index: 50;
+    }
+
+    a { color: inherit; }
+
+    .wrap {
+      width: min(1180px, 100% - 40px);
+      margin: 0 auto;
+    }
+
+    /* ---------- Header ---------- */
+
+    header.top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 28px 0 22px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+
+    .brand-mark { width: 46px; height: 38px; flex: none; }
+
+    .brand-name {
+      font-size: 1.55rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-name span { color: var(--cyan); }
+
+    .clock {
+      font-family: var(--mono);
+      font-size: 0.85rem;
+      color: var(--muted);
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    .clock strong {
+      display: block;
+      color: var(--text);
+      font-size: 1.05rem;
+      font-weight: 600;
+    }
+
+    .intro { margin: 6px 0 30px; max-width: 640px; }
+
+    .intro h1 {
+      margin: 0 0 8px;
+      font-size: clamp(1.8rem, 4vw, 2.6rem);
+      line-height: 1.15;
+      letter-spacing: -0.025em;
+    }
+
+    .intro h1 em {
+      font-style: normal;
+      background: linear-gradient(90deg, var(--cyan), var(--pink));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .intro p { margin: 0; color: var(--muted); font-size: 1.05rem; }
+
+    /* ---------- Layout ---------- */
+
+    main.stage {
+      display: grid;
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      gap: 32px;
+      align-items: start;
+      padding-bottom: 40px;
+    }
+
+    /* ---------- The TV set ---------- */
+
+    .tv { position: sticky; top: 24px; }
+
+    /* The plastic cabinet around the picture tube. */
+    .set {
+      padding: 16px 16px 0;
+      border-radius: 30px;
+      background: linear-gradient(160deg, #1f2647, #11162c 60%);
+      border: 1px solid var(--line);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.06),
+        0 30px 80px rgba(0, 0, 0, 0.55);
+    }
+
+    .set-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 8px 12px;
+    }
+
+    .set-label {
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.3em;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+
+    .set-controls { display: flex; align-items: center; gap: 10px; }
+
+    .knob {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #4a5488, #1a2040 70%);
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.6), inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+      position: relative;
+    }
+
+    .knob::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 2px;
+      width: 2px;
+      height: 6px;
+      margin-left: -1px;
+      background: #9aa3cc;
+      border-radius: 1px;
+    }
+
+    .knob.turned { transform: rotate(40deg); transition: transform 0.25s ease; }
+
+    .led {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--lime);
+      box-shadow: 0 0 8px var(--lime);
+    }
+
+    /* The picture tube. */
+    .screen {
+      position: relative;
+      overflow: hidden;
+      border-radius: 28px / 24px;
+      background: radial-gradient(120% 90% at 50% 40%, var(--panel-2), #0b0f22 75%);
+      box-shadow: inset 0 0 70px rgba(0, 0, 0, 0.75), 0 0 0 2px #060813;
+    }
+
+    /* Curved-glass glare, scanlines and dark corners sit on top of everything. */
+    .screen::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 4;
+      border-radius: inherit;
+      background:
+        radial-gradient(80% 45% at 30% 0%, rgba(255, 255, 255, 0.07), transparent 70%),
+        repeating-linear-gradient(to bottom, rgba(0, 0, 0, 0.22) 0 1px, transparent 1px 3px),
+        radial-gradient(130% 120% at 50% 50%, transparent 55%, rgba(0, 0, 0, 0.55));
+    }
+
+    /* Every channel's panel sits in the same grid cell, so the screen is always as
+       tall as the longest one and nothing jumps around when the channel changes. */
+    .stack {
+      display: grid;
+      padding: 26px 26px 26px;
+    }
+
+    .panel {
+      grid-area: 1 / 1;
+      visibility: hidden;
+    }
+
+    .panel.on { visibility: visible; }
+
+    /* "Vertical hold" wobble as the picture settles after the static. */
+    .stack.settle { animation: settle 0.34s ease-out both; }
+
+    @keyframes settle {
+      0%   { transform: translateY(-14px) scaleY(1.04); filter: brightness(2.2) contrast(1.6) blur(1px); }
+      35%  { transform: translateY(6px); filter: brightness(1.4) contrast(1.2); }
+      65%  { transform: translateY(-2px); filter: brightness(1.1); }
+      100% { transform: none; filter: none; }
+    }
+
+    /* The snow: a small canvas of random grey pixels, stretched so the dots
+       read as chunky analogue noise. */
+    canvas.static {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 2;
+      opacity: 0;
+      pointer-events: none;
+      image-rendering: pixelated;
+    }
+
+    .osd {
+      position: absolute;
+      top: 16px;
+      right: 22px;
+      z-index: 3;
+      font-family: var(--mono);
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--lime);
+      text-shadow: 0 0 10px rgba(182, 243, 92, 0.7), 2px 2px 0 rgba(0, 0, 0, 0.6);
+      letter-spacing: 0.04em;
+    }
+
+    .screen-logo {
+      width: 80px;
+      height: 80px;
+      border-radius: 18px;
+      display: block;
+      margin: 14px 0 18px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+    }
+
+    .screen-cat {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--cyan);
+      margin-bottom: 4px;
+    }
+
+    .panel h2 {
+      margin: 0;
+      font-size: 2rem;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+
+    .screen-tagline { margin: 4px 0 12px; color: var(--pink); font-weight: 600; }
+
+    .screen-desc { margin: 0 0 20px; color: #c9cff0; }
+
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      text-decoration: none;
+      border: 1px solid var(--line);
+      transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn:hover { transform: translateY(-1px); }
+
+    .btn-primary { background: var(--cyan); border-color: var(--cyan); color: #06222a; }
+
+    .btn-ghost { background: rgba(255, 255, 255, 0.04); }
+    .btn-ghost:hover { border-color: var(--muted); }
+
+    .btn svg { width: 16px; height: 16px; }
+
+    .remote-hint {
+      margin: 22px 0 0;
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    .remote-hint kbd {
+      display: inline-block;
+      min-width: 1.7em;
+      padding: 1px 6px;
+      border: 1px solid var(--line);
+      border-bottom-width: 2px;
+      border-radius: 6px;
+      background: var(--panel);
+      color: var(--text);
+      font-family: inherit;
+    }
+
+    /* ---------- Remote control keypad (phones only) ---------- */
+
+    .remote {
+      display: none;
+      margin-top: 18px;
+      padding: 16px;
+      border-radius: 22px;
+      background: linear-gradient(180deg, #181e3b, #0f1328);
+      border: 1px solid var(--line);
+    }
+
+    .remote-label {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.2em;
+      color: var(--muted);
+      margin: 0 4px 12px;
+    }
+
+    .keys {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .key {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border: 1px solid #2c376b;
+      border-radius: 14px;
+      background: linear-gradient(180deg, #232b52, #1a2143);
+      box-shadow: 0 3px 0 #0a0d1c, inset 0 1px 0 rgba(255, 255, 255, 0.07);
+      color: var(--text);
+      font: inherit;
+      text-align: left;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .key:active { transform: translateY(2px); box-shadow: 0 1px 0 #0a0d1c; }
+
+    .key img { width: 30px; height: 30px; border-radius: 8px; flex: none; }
+
+    .key-text { min-width: 0; }
+
+    .key-num {
+      display: block;
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .key-name {
+      display: block;
+      font-weight: 700;
+      font-size: 0.92rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .key[aria-pressed="true"] {
+      border-color: var(--cyan);
+      background: linear-gradient(180deg, #1f3d55, #182a45);
+    }
+
+    .key[aria-pressed="true"] .key-num { color: var(--lime); }
+
+    /* ---------- The guide (desktop) ---------- */
+
+    .guide {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      overflow: hidden;
+      background: rgba(19, 26, 51, 0.7);
+    }
+
+    .guide-head {
+      display: grid;
+      grid-template-columns: 96px 1fr 1fr 1fr;
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      color: var(--muted);
+      background: #0e1430;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .guide-head div { padding: 10px 14px; border-left: 1px solid var(--line); }
+    .guide-head div:first-child { border-left: 0; }
+    .guide-head .now-label { color: var(--pink); font-weight: 700; }
+
+    .rows { list-style: none; margin: 0; padding: 0; }
+
+    /* Each row uses exactly the same columns as the header (96px, then three
+       equal time slots), and every line is a real border, so the browser places
+       them on the same pixels as the header's dividers at any zoom level. */
+    .row {
+      display: grid;
+      grid-template-columns: 96px 1fr 1fr 1fr;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .row > * { grid-row: 1; }
+
+    /* Short marks under the 12:30 and 1:00 dividers, along the bottom of each row. */
+    .tick {
+      position: relative;
+      align-self: end;
+      height: 10px;
+      border-left: 1px solid rgba(154, 163, 204, 0.35);
+      pointer-events: none;
+    }
+
+    .tick-1 { grid-column: 3; }
+    .tick-2 { grid-column: 4; }
+
+    .row:last-child { border-bottom: 0; }
+
+    .ch {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 14px 8px;
+      background: #0e1430;
+      font-family: var(--mono);
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .ch img { width: 38px; height: 38px; border-radius: 9px; }
+
+    .program {
+      grid-column: 2 / 5;
+      position: relative;
+      display: block;
+      border-left: 1px solid var(--line);
+      padding: 16px 52px 18px 22px;
+      text-decoration: none;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), transparent);
+      transition: background 0.15s ease;
+      outline: none;
+    }
+
+    /* The cyan bar on the highlighted channel is drawn over the row's edge
+       instead of being a border, so it doesn't push the content sideways. */
+    .program::before {
+      content: "";
+      position: absolute;
+      left: -1px;
+      top: 0;
+      bottom: 0;
+      width: 3px;
+      background: var(--cyan);
+      opacity: 0;
+      transition: opacity 0.15s ease;
+    }
+
+    .program:hover,
+    .program:focus-visible,
+    .row.active .program {
+      background: linear-gradient(90deg, rgba(79, 227, 224, 0.14), rgba(255, 79, 139, 0.05));
+    }
+
+    .program:hover::before,
+    .program:focus-visible::before,
+    .row.active .program::before { opacity: 1; }
+
+    .row.active .ch { color: var(--lime); }
+
+    .program-top { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 12px; }
+
+    .program-name { font-size: 1.2rem; font-weight: 800; letter-spacing: -0.01em; }
+
+    .program-cat {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--cyan);
+    }
+
+    .program-tagline { margin: 2px 0 10px; color: var(--muted); }
+
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+
+    .tag {
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--line);
+      color: #c9cff0;
+    }
+
+    .program-arrow {
+      position: absolute;
+      right: 18px;
+      top: 50%;
+      width: 22px;
+      height: 22px;
+      transform: translateY(-50%);
+      color: var(--muted);
+      transition: transform 0.15s ease, color 0.15s ease;
+    }
+
+    .program:hover .program-arrow,
+    .program:focus-visible .program-arrow,
+    .row.active .program-arrow {
+      color: var(--cyan);
+      transform: translate(3px, -50%);
+    }
+
+    /* How far into this half hour we are: one bar under "ON NOW", with a faint
+       track behind it so it still reads as a bar right after the half hour. */
+    .guide-head .now-label { position: relative; }
+
+    .now-track {
+      position: absolute;
+      left: 14px;
+      right: 14px;
+      bottom: 5px;
+      height: 3px;
+      border-radius: 2px;
+      background: rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+    }
+
+    .progress {
+      display: block;
+      height: 100%;
+      width: 0;
+      border-radius: 2px;
+      background: linear-gradient(90deg, var(--cyan), var(--pink));
+    }
+
+    .guide-msg { padding: 28px 18px; color: var(--muted); }
+
+    footer.bottom {
+      padding: 26px 0 40px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 0.88rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    footer.bottom a { color: var(--text); }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      white-space: nowrap;
+    }
+
+    /* ---------- Phones and narrow screens: the TV with a remote under it ---------- */
+
+    @media (max-width: 860px) {
+      main.stage { grid-template-columns: 1fr; gap: 0; }
+      .tv { position: static; }
+      .guide, .remote-hint { display: none; }
+      .remote { display: block; }
+    }
+
+    @media (max-width: 560px) {
+      .wrap { width: calc(100% - 28px); }
+      header.top { padding: 18px 0 14px; }
+      .brand-mark { width: 38px; height: 32px; }
+      .brand-name { font-size: 1.3rem; }
+      .clock .date { display: none; }
+      .intro { margin-bottom: 20px; }
+      .intro h1 { font-size: 1.7rem; }
+      .intro p { font-size: 0.98rem; }
+      .set { padding: 10px 10px 0; border-radius: 22px; }
+      .screen { border-radius: 20px / 18px; }
+      .stack { padding: 18px 18px 20px; }
+      .osd { top: 12px; right: 16px; font-size: 1.15rem; }
+      .screen-logo { width: 56px; height: 56px; border-radius: 13px; margin: 4px 0 12px; }
+      .panel h2 { font-size: 1.5rem; }
+      .screen-tagline { font-size: 0.95rem; margin-bottom: 8px; }
+      .screen-desc { font-size: 0.93rem; margin-bottom: 16px; }
+      .btn { padding: 9px 14px; font-size: 0.9rem; }
+      .set-foot { padding: 8px 6px 10px; }
+      .remote { padding: 12px; border-radius: 18px; }
+      .keys { gap: 8px; }
+      .key { padding: 9px 10px; gap: 8px; }
+      .key img { width: 26px; height: 26px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .stack.settle { animation: none; }
+      .btn, .program, .program-arrow, .knob.turned { transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="top">
+      <a class="brand" href="/" aria-label="tvtime.dev home">
+        <svg class="brand-mark" viewBox="0 0 46 38" aria-hidden="true">
+          <defs>
+            <linearGradient id="bm" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#4fe3e0"/>
+              <stop offset="1" stop-color="#ff4f8b"/>
+            </linearGradient>
+          </defs>
+          <path d="M15 2 L23 9 L31 2" fill="none" stroke="#9aa3cc" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <rect x="2" y="9" width="42" height="27" rx="7" fill="url(#bm)"/>
+          <rect x="6.5" y="13.5" width="27" height="18" rx="4" fill="#0a0d18"/>
+          <circle cx="38.5" cy="17" r="2" fill="#0a0d18"/>
+          <circle cx="38.5" cy="24" r="2" fill="#0a0d18"/>
+        </svg>
+        <span class="brand-name">tvtime<span>.dev</span></span>
+      </a>
+      <div class="clock" aria-hidden="true">
+        <strong id="clock-time">--:--</strong>
+        <span class="date" id="clock-date"></span>
+      </div>
+    </header>
+
+    <section class="intro">
+      <h1>Media projects, <em>now showing.</em></h1>
+      <p>Apps and tools I've built for Plex and home media. Pick a channel to tune in.</p>
+    </section>
+
+    <main class="stage">
+      <aside class="tv">
+        <div class="set">
+          <div class="screen">
+            <div class="stack" id="stack" aria-live="polite">
+              <div class="panel on"><p class="screen-desc">Warming up...</p></div>
+            </div>
+            <canvas class="static" id="static" width="160" height="120" aria-hidden="true"></canvas>
+            <div class="osd" id="osd" aria-hidden="true">CH ---</div>
+          </div>
+          <div class="set-foot" aria-hidden="true">
+            <span class="set-label">tvtime</span>
+            <span class="set-controls">
+              <span class="led"></span>
+              <span class="knob" id="knob"></span>
+              <span class="knob"></span>
+            </span>
+          </div>
+        </div>
+
+        <nav class="remote" aria-label="Channels">
+          <div class="remote-label" aria-hidden="true"><span>CHANNELS</span><span>TAP TO TUNE</span></div>
+          <div class="keys" id="keys"></div>
+        </nav>
+
+        <p class="remote-hint">
+          <kbd>&uarr;</kbd> <kbd>&darr;</kbd> change channel &middot; <kbd>Enter</kbd> tune in &middot; type <kbd>1</kbd><kbd>0</kbd><kbd>2</kbd>
+        </p>
+      </aside>
+
+      <section class="guide" aria-labelledby="guide-title">
+        <h2 id="guide-title" class="sr-only">Channel guide</h2>
+        <div class="guide-head" aria-hidden="true">
+          <div>CH</div>
+          <div class="now-label">ON NOW<span class="now-track"><span class="progress"></span></span></div>
+          <div id="slot-1"></div>
+          <div id="slot-2"></div>
+        </div>
+        <ul class="rows" id="rows">
+          <li class="guide-msg">Loading the guide...</li>
+        </ul>
+      </section>
+    </main>
+
+    <footer class="bottom">
+      <span>&copy; <span id="year"></span> tvtime.dev</span>
+      <span>Code on <a href="https://github.com/jeremehancock">GitHub</a></span>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      var ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+      var GITHUB = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.42c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.56-.29-5.25-1.28-5.25-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.7 5.38-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>';
+
+      var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      var projects = [];
+      var current = -1;   // the channel showing (or about to show) on the TV
+      var stack = document.getElementById("stack");
+      var osd = document.getElementById("osd");
+      var knob = document.getElementById("knob");
+      var rowsEl = document.getElementById("rows");
+      var keysEl = document.getElementById("keys");
+
+      document.getElementById("year").textContent = new Date().getFullYear();
+
+      // Builds elements with textContent, so nothing from data.json is ever read
+      // as HTML. "html" is only used for the two icons defined above.
+      function el(tag, attrs, children) {
+        var node = document.createElement(tag);
+        Object.keys(attrs || {}).forEach(function (key) {
+          if (key === "text") node.textContent = attrs[key];
+          else if (key === "html") node.innerHTML = attrs[key];
+          else node.setAttribute(key, attrs[key]);
+        });
+        (children || []).forEach(function (child) { if (child) node.appendChild(child); });
+        return node;
+      }
+
+      // ---------- Clock and guide time slots ----------
+
+      function fmtTime(d) {
+        return d.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
+      }
+
+      function tick() {
+        var now = new Date();
+        document.getElementById("clock-time").textContent = fmtTime(now);
+        document.getElementById("clock-date").textContent =
+          now.toLocaleDateString([], { weekday: "short", month: "short", day: "numeric" });
+
+        var slot = new Date(now);
+        slot.setMinutes(now.getMinutes() < 30 ? 0 : 30, 0, 0);
+        document.getElementById("slot-1").textContent = fmtTime(new Date(slot.getTime() + 30 * 60000));
+        document.getElementById("slot-2").textContent = fmtTime(new Date(slot.getTime() + 60 * 60000));
+
+        var pct = ((now - slot) / (30 * 60000)) * 100;
+        document.querySelectorAll(".progress").forEach(function (bar) {
+          bar.style.width = pct.toFixed(1) + "%";
+        });
+      }
+
+      // ---------- Static ----------
+      // A tiny 160x120 canvas filled with random grey dots every frame, stretched
+      // over the screen. A dark band rolls down through it and the odd bright
+      // streak flashes across, like an old set between channels. Halfway through,
+      // while the snow hides everything, the picture is swapped to the new channel.
+
+      var canvas = document.getElementById("static");
+      var ctx = canvas.getContext("2d");
+      var W = canvas.width, H = canvas.height;
+      var image = ctx.createImageData(W, H);
+      var pixels = new Uint32Array(image.data.buffer);
+
+      var SNOW_FULL = 300;  // ms of solid snow
+      var FADE = 180;       // ms for the snow to clear
+      var SWAP_AT = 150;    // ms in, the new channel is put behind the snow
+
+      var tuneStart = 0, running = false, pending = -1, swapped = true;
+
+      function drawSnow(t) {
+        for (var i = 0; i < pixels.length; i++) {
+          var v = (Math.random() * 255) | 0;
+          // Slightly blue-ish grey, like a CRT's phosphor.
+          pixels[i] = 0xff000000 | ((v + 18 > 255 ? 255 : v + 18) << 16) | (v << 8) | v;
+        }
+        ctx.putImageData(image, 0, 0);
+
+        // Rolling dark band.
+        var bandY = ((t / 2.2) % (H + 40)) - 40;
+        var grad = ctx.createLinearGradient(0, bandY, 0, bandY + 40);
+        grad.addColorStop(0, "rgba(0,0,0,0)");
+        grad.addColorStop(0.5, "rgba(0,0,0,0.55)");
+        grad.addColorStop(1, "rgba(0,0,0,0)");
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, bandY, W, 40);
+
+        // A bright horizontal tear now and then.
+        if (Math.random() < 0.35) {
+          ctx.fillStyle = "rgba(255,255,255," + (0.25 + Math.random() * 0.4) + ")";
+          ctx.fillRect(0, (Math.random() * H) | 0, W, 1 + ((Math.random() * 2) | 0));
+        }
+      }
+
+      function frame() {
+        // performance.now() rather than the time the browser hands to this
+        // function, because some browsers start that clock from a different point.
+        var t = performance.now() - tuneStart;
+
+        if (!swapped && t >= SWAP_AT) {
+          swapped = true;
+          showPanel(pending);
+        }
+
+        if (t < SNOW_FULL + FADE) {
+          drawSnow(t);
+          canvas.style.opacity = t < SNOW_FULL ? 1 : String(1 - (t - SNOW_FULL) / FADE);
+          if (t >= SNOW_FULL && !stack.classList.contains("settle")) {
+            stack.classList.add("settle");
+          }
+          requestAnimationFrame(frame);
+        } else {
+          canvas.style.opacity = 0;
+          running = false;
+        }
+      }
+
+      // ---------- Changing channel ----------
+
+      function showPanel(index) {
+        stack.querySelectorAll(".panel").forEach(function (p, i) {
+          p.classList.toggle("on", i === index);
+        });
+        osd.textContent = "CH " + projects[index].channel;
+      }
+
+      function tune(index, animate) {
+        if (!projects[index] || index === current) return;
+        current = index;
+
+        // Guide rows and remote keys light up straight away.
+        rowsEl.querySelectorAll(".row").forEach(function (row, i) {
+          row.classList.toggle("active", i === index);
+        });
+        keysEl.querySelectorAll(".key").forEach(function (key, i) {
+          key.setAttribute("aria-pressed", String(i === index));
+        });
+
+        knob.classList.toggle("turned");
+
+        if (!animate || reduceMotion) {
+          showPanel(index);
+          return;
+        }
+
+        // Start (or restart) the static. If it's already running, the new
+        // channel simply takes over and the snow keeps going a little longer.
+        osd.textContent = "CH " + projects[index].channel;
+        pending = index;
+        swapped = false;
+        tuneStart = performance.now();
+        stack.classList.remove("settle");
+        void stack.offsetWidth; // lets the settle animation play again
+        if (!running) {
+          running = true;
+          requestAnimationFrame(frame);
+        }
+      }
+
+      // ---------- Building the page from data.json ----------
+
+      function buildPanel(p) {
+        return el("div", { class: "panel" }, [
+          el("img", { class: "screen-logo", src: p.logo, alt: "" }),
+          el("span", { class: "screen-cat", text: p.category }),
+          el("h2", { text: p.name }),
+          el("p", { class: "screen-tagline", text: p.tagline }),
+          el("p", { class: "screen-desc", text: p.description }),
+          el("div", { class: "actions" }, [
+            el("a", { class: "btn btn-primary", href: p.url }, [
+              document.createTextNode("Visit " + p.name + " "),
+              el("span", { html: ARROW, style: "display:inline-flex" })
+            ]),
+            p.github ? el("a", { class: "btn btn-ghost", href: p.github, html: GITHUB + " GitHub" }) : null
+          ])
+        ]);
+      }
+
+      var hoverTimer = null;
+
+      function buildRow(p, i) {
+        var program = el("a", { class: "program", href: p.url }, [
+          el("div", { class: "program-top" }, [
+            el("span", { class: "program-name", text: p.name }),
+            el("span", { class: "program-cat", text: p.category })
+          ]),
+          el("p", { class: "program-tagline", text: p.tagline }),
+          el("div", { class: "tags" }, (p.tags || []).map(function (t) {
+            return el("span", { class: "tag", text: t });
+          })),
+          el("span", { class: "program-arrow", html: ARROW })
+        ]);
+
+        // A short pause before tuning, so sweeping the mouse across the guide
+        // doesn't set off static for every row it passes over.
+        program.addEventListener("mouseenter", function () {
+          clearTimeout(hoverTimer);
+          hoverTimer = setTimeout(function () { tune(i, true); }, 110);
+        });
+        program.addEventListener("mouseleave", function () { clearTimeout(hoverTimer); });
+        program.addEventListener("focus", function () { tune(i, true); });
+
+        return el("li", { class: "row" }, [
+          el("div", { class: "ch", "aria-hidden": "true" }, [
+            el("img", { src: p.logo, alt: "" }),
+            el("span", { text: String(p.channel) })
+          ]),
+          program,
+          el("span", { class: "tick tick-1", "aria-hidden": "true" }),
+          el("span", { class: "tick tick-2", "aria-hidden": "true" })
+        ]);
+      }
+
+      function buildKey(p, i) {
+        var key = el("button", { class: "key", type: "button", "aria-pressed": "false" }, [
+          el("img", { src: p.logo, alt: "" }),
+          el("span", { class: "key-text" }, [
+            el("span", { class: "key-num", text: "CH " + p.channel }),
+            el("span", { class: "key-name", text: p.name })
+          ])
+        ]);
+        key.addEventListener("click", function () { tune(i, true); });
+        return key;
+      }
+
+      function render() {
+        stack.replaceChildren.apply(stack, projects.map(buildPanel));
+        rowsEl.replaceChildren.apply(rowsEl, projects.map(buildRow));
+        keysEl.replaceChildren.apply(keysEl, projects.map(buildKey));
+        tick();
+        // Switch the set on with a burst of static.
+        tune(0, true);
+      }
+
+      // ---------- Keyboard remote ----------
+      // Arrow keys move between channels in the guide, and typing a channel
+      // number (101, 102...) jumps straight to it.
+
+      var digits = "";
+      var digitTimer = null;
+
+      function focusChannel(i) {
+        var links = rowsEl.querySelectorAll(".program");
+        if (links[i] && links[i].offsetParent !== null) links[i].focus();
+        else tune(i, true);
+      }
+
+      document.addEventListener("keydown", function (e) {
+        if (!projects.length || e.altKey || e.ctrlKey || e.metaKey) return;
+
+        if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+          e.preventDefault();
+          var step = e.key === "ArrowDown" ? 1 : -1;
+          focusChannel((Math.max(current, 0) + step + projects.length) % projects.length);
+          return;
+        }
+
+        if (/^[0-9]$/.test(e.key)) {
+          digits = (digits + e.key).slice(-3);
+          osd.textContent = "CH " + digits.padEnd(3, "-");
+          clearTimeout(digitTimer);
+          digitTimer = setTimeout(function () {
+            var hit = projects.findIndex(function (p) { return String(p.channel) === digits; });
+            if (hit === -1) hit = projects.findIndex(function (p) { return String(p.channel).endsWith(digits); });
+            digits = "";
+            if (hit === -1 || hit === current) {
+              osd.textContent = "CH " + projects[current].channel;
+            } else {
+              focusChannel(hit);
+            }
+          }, 900);
+        }
+      });
+
+      fetch("data/data.json", { cache: "no-cache" })
+        .then(function (res) {
+          if (!res.ok) throw new Error("HTTP " + res.status);
+          return res.json();
+        })
+        .then(function (data) {
+          projects = (data.projects || []).slice().sort(function (a, b) { return a.channel - b.channel; });
+          if (!projects.length) throw new Error("no projects");
+          render();
+          setInterval(tick, 20000);
+        })
+        .catch(function () {
+          rowsEl.replaceChildren(el("li", { class: "guide-msg", text: "The guide couldn't load. Please try again in a moment." }));
+          stack.replaceChildren(el("div", { class: "panel on" }, [el("p", { class: "screen-desc", text: "No signal." })]));
+          osd.textContent = "CH ---";
+        });
+    })();
+  </script>
+</body>
+</html>
