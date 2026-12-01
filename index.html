@@ -721,7 +721,7 @@
 
     <footer class="bottom">
       <span>&copy; <span id="year"></span> tvtime.dev</span>
-      <span>Code on <a href="https://github.com/jeremehancock">GitHub</a></span>
+      <span>Code on <a href="https://github.com/jeremehancock" target="_blank" rel="noopener">GitHub</a></span>
     </footer>
   </div>
 
@@ -897,11 +897,11 @@
           el("p", { class: "screen-tagline", text: p.tagline }),
           el("p", { class: "screen-desc", text: p.description }),
           el("div", { class: "actions" }, [
-            el("a", { class: "btn btn-primary", href: p.url }, [
+            el("a", { class: "btn btn-primary", href: p.url, target: "_blank", rel: "noopener" }, [
               document.createTextNode("Visit " + p.name + " "),
               el("span", { html: ARROW, style: "display:inline-flex" })
             ]),
-            p.github ? el("a", { class: "btn btn-ghost", href: p.github, html: GITHUB + " GitHub" }) : null
+            p.github ? el("a", { class: "btn btn-ghost", href: p.github, target: "_blank", rel: "noopener", html: GITHUB + " GitHub" }) : null
           ])
         ]);
       }
@@ -909,7 +909,7 @@
       var hoverTimer = null;
 
       function buildRow(p, i) {
-        var program = el("a", { class: "program", href: p.url }, [
+        var program = el("a", { class: "program", href: p.url, target: "_blank", rel: "noopener" }, [
           el("div", { class: "program-top" }, [
             el("span", { class: "program-name", text: p.name }),
             el("span", { class: "program-cat", text: p.category })
