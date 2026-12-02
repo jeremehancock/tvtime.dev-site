@@ -43,6 +43,17 @@
       "logo": "images/projects/episodarr.svg",
       "url": "https://episodarr.tvtime.dev",
       "github": "https://github.com/jeremehancock/Episodarr"
+    },
+    {
+      "channel": 105,
+      "name": "CLIX",
+      "tagline": "Plex in your terminal",
+      "description": "A Plex media player for the Linux terminal. Sign in with Plex, type a few letters to find any movie, episode or track, and play it in mpv. It shows up in Plex's Now Playing and saves your place, and you can download things to watch offline.",
+      "category": "Terminal app",
+      "tags": ["Plex", "Linux", "mpv"],
+      "logo": "images/projects/clix.svg",
+      "url": "https://clix.tvtime.dev",
+      "github": "https://github.com/jeremehancock/CLIX"
     }
   ]
 }
