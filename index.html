@@ -379,9 +379,10 @@
     }
 
     .keys {
+      --keys-gap: 10px;
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 10px;
+      gap: var(--keys-gap);
     }
 
     .key {
@@ -400,9 +401,14 @@
       -webkit-tap-highlight-color: transparent;
     }
 
-    /* With an odd number of channels the last key would sit alone in half a row.
-       Stretch it across both columns so the bottom row looks finished. */
-    .key:last-child:nth-child(odd) { grid-column: 1 / -1; }
+    /* With an odd number of channels the last key would sit alone on the left
+       of its row. Centre it instead, at the same width as the keys above, so
+       the bottom row looks finished and every key matches. */
+    .key:last-child:nth-child(odd) {
+      grid-column: 1 / -1;
+      justify-self: center;
+      width: calc((100% - var(--keys-gap)) / 2);
+    }
 
     .key:active { transform: translateY(2px); box-shadow: 0 1px 0 #0a0d1c; }
 
@@ -665,7 +671,7 @@
       .btn { padding: 9px 14px; font-size: 0.9rem; }
       .set-foot { padding: 8px 6px 10px; }
       .remote { padding: 12px; border-radius: 18px; }
-      .keys { gap: 8px; }
+      .keys { --keys-gap: 8px; }
       .key { padding: 9px 10px; gap: 8px; }
       .key img { width: 26px; height: 26px; }
     }
