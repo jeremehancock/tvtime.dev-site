@@ -15,7 +15,7 @@
   <meta property="og:url" content="https://tvtime.dev/">
   <meta property="og:title" content="tvtime.dev · Media projects, now showing">
   <meta property="og:description" content="Apps and tools for Plex and home media: Marquee, Glimpse, Cinemetric, Episodarr and CLIX. Pick a channel to tune in.">
-  <meta property="og:image" content="https://tvtime.dev/images/og-image.png">
+  <meta property="og:image" content="https://tvtime.dev/images/og-image.png?v=2">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="tvtime.dev: Media projects, now showing. Channels 101 to 105: Marquee, Glimpse, Cinemetric, Episodarr and CLIX.">
@@ -24,7 +24,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="tvtime.dev · Media projects, now showing">
   <meta name="twitter:description" content="Apps and tools for Plex and home media: Marquee, Glimpse, Cinemetric, Episodarr and CLIX. Pick a channel to tune in.">
-  <meta name="twitter:image" content="https://tvtime.dev/images/og-image.png">
+  <meta name="twitter:image" content="https://tvtime.dev/images/og-image.png?v=2">
   <meta name="twitter:image:alt" content="tvtime.dev: Media projects, now showing. Channels 101 to 105: Marquee, Glimpse, Cinemetric, Episodarr and CLIX.">
   <style>
     :root {
@@ -39,6 +39,10 @@
       --pink: #ff4f8b;
       --lime: #b6f35c;
       --radius: 14px;
+      /* The tvtime family ring: a thin light edge and a soft shadow, the same
+         as on jeremehancock.com and the app sites, so the dark logo squares
+         stand out from the dark page. */
+      --logo-ring: 0 0 0 1px rgba(255, 255, 255, .14), 0 6px 16px rgba(0, 0, 0, .35);
       --mono: ui-monospace, "SF Mono", "Cascadia Mono", "JetBrains Mono", Menlo, Consolas, monospace;
       --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
     }
@@ -289,7 +293,7 @@
       border-radius: 18px;
       display: block;
       margin: 14px 0 18px;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+      box-shadow: var(--logo-ring);
     }
 
     .screen-cat {
@@ -412,7 +416,7 @@
 
     .key:active { transform: translateY(2px); box-shadow: 0 1px 0 #0a0d1c; }
 
-    .key img { width: 30px; height: 30px; border-radius: 8px; flex: none; }
+    .key img { width: 30px; height: 30px; border-radius: 8px; flex: none; box-shadow: var(--logo-ring); }
 
     .key-text { min-width: 0; }
 
@@ -503,7 +507,7 @@
       color: var(--muted);
     }
 
-    .ch img { width: 38px; height: 38px; border-radius: 9px; }
+    .ch img { width: 38px; height: 38px; border-radius: 9px; box-shadow: var(--logo-ring); }
 
     .program {
       grid-column: 2 / 5;

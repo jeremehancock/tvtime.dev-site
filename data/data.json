@@ -18,7 +18,7 @@
       "description": "A sleek, responsive viewer for your Plex, Jellyfin or Emby library. Browse movies and shows with poster art, search, filter by genre, watch trailers and roll the dice for something random. Installs as an app on any device.",
       "category": "Self-hosted app",
       "tags": ["Plex", "Jellyfin", "Emby", "PWA"],
-      "logo": "images/projects/glimpse.png",
+      "logo": "images/projects/glimpse.svg",
       "url": "https://getglimpse.now",
       "github": "https://github.com/jeremehancock/Glimpse"
     },
