@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>tvtime.dev · Media projects</title>
-  <meta name="description" content="Apps and tools for Plex and home media: Marquee, Glimpse, Cinemetric, Episodarr and CLIX. Pick a channel to tune in.">
+  <meta name="description" content="Apps and tools for Plex and home media: Marquee, Glimpse, Cinemetric, Episodarr, CLIX and Ludanta. Pick a channel to tune in.">
   <meta name="theme-color" content="#0a0d18">
   <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
   <link rel="canonical" href="https://tvtime.dev/">
@@ -14,18 +14,18 @@
   <meta property="og:site_name" content="tvtime.dev">
   <meta property="og:url" content="https://tvtime.dev/">
   <meta property="og:title" content="tvtime.dev · Media projects, now showing">
-  <meta property="og:description" content="Apps and tools for Plex and home media: Marquee, Glimpse, Cinemetric, Episodarr and CLIX. Pick a channel to tune in.">
-  <meta property="og:image" content="https://tvtime.dev/images/og-image.png?v=2">
+  <meta property="og:description" content="Apps and tools for Plex and home media: Marquee, Glimpse, Cinemetric, Episodarr, CLIX and Ludanta. Pick a channel to tune in.">
+  <meta property="og:image" content="https://tvtime.dev/images/og-image.png?v=3">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="tvtime.dev: Media projects, now showing. Channels 101 to 105: Marquee, Glimpse, Cinemetric, Episodarr and CLIX.">
+  <meta property="og:image:alt" content="tvtime.dev: Media projects, now showing. Channels 101 to 106: Marquee, Glimpse, Cinemetric, Episodarr, CLIX and Ludanta.">
 
   <!-- X (Twitter) -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="tvtime.dev · Media projects, now showing">
-  <meta name="twitter:description" content="Apps and tools for Plex and home media: Marquee, Glimpse, Cinemetric, Episodarr and CLIX. Pick a channel to tune in.">
-  <meta name="twitter:image" content="https://tvtime.dev/images/og-image.png?v=2">
-  <meta name="twitter:image:alt" content="tvtime.dev: Media projects, now showing. Channels 101 to 105: Marquee, Glimpse, Cinemetric, Episodarr and CLIX.">
+  <meta name="twitter:description" content="Apps and tools for Plex and home media: Marquee, Glimpse, Cinemetric, Episodarr, CLIX and Ludanta. Pick a channel to tune in.">
+  <meta name="twitter:image" content="https://tvtime.dev/images/og-image.png?v=3">
+  <meta name="twitter:image:alt" content="tvtime.dev: Media projects, now showing. Channels 101 to 106: Marquee, Glimpse, Cinemetric, Episodarr, CLIX and Ludanta.">
   <style>
     :root {
       --bg: #0a0d18;
@@ -145,17 +145,23 @@
     main.stage {
       display: grid;
       grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-      gap: 32px;
-      align-items: start;
+      gap: 22px 32px;
       padding-bottom: 40px;
     }
 
     /* ---------- The TV set ---------- */
 
-    .tv { position: sticky; top: 24px; }
+    /* The TV and the guide share one grid row, so the browser gives them the same
+       height. Whichever has less in it stretches to match: the TV through its
+       screen and speaker, the guide through its rows. That keeps the two sides
+       level however many channels there are. */
+    .tv { display: flex; flex-direction: column; }
 
     /* The plastic cabinet around the picture tube. */
     .set {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
       padding: 16px 16px 0;
       border-radius: 30px;
       background: linear-gradient(160deg, #1f2647, #11162c 60%);
@@ -170,6 +176,15 @@
       align-items: center;
       justify-content: space-between;
       padding: 10px 8px 12px;
+    }
+
+    /* The speaker under the screen. It takes up half of any spare height. */
+    .grille {
+      flex: 1 0 44px;
+      margin: 14px 8px 2px;
+      border-radius: 8px;
+      background:
+        repeating-linear-gradient(to bottom, #080b18 0 3px, rgba(255, 255, 255, 0.05) 3px 4px, transparent 4px 9px);
     }
 
     .set-label {
@@ -216,6 +231,9 @@
 
     /* The picture tube. */
     .screen {
+      flex: 1 0 auto;
+      display: grid;
+      align-items: center;
       position: relative;
       overflow: hidden;
       border-radius: 28px / 24px;
@@ -342,7 +360,8 @@
     .btn svg { width: 16px; height: 16px; }
 
     .remote-hint {
-      margin: 22px 0 0;
+      grid-column: 1;
+      margin: 0;
       font-family: var(--mono);
       font-size: 0.78rem;
       color: var(--muted);
@@ -447,6 +466,8 @@
     /* ---------- The guide (desktop) ---------- */
 
     .guide {
+      display: flex;
+      flex-direction: column;
       border: 1px solid var(--line);
       border-radius: var(--radius);
       overflow: hidden;
@@ -467,12 +488,20 @@
     .guide-head div:first-child { border-left: 0; }
     .guide-head .now-label { color: var(--pink); font-weight: 700; }
 
-    .rows { list-style: none; margin: 0; padding: 0; }
+    .rows {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
 
     /* Each row uses exactly the same columns as the header (96px, then three
        equal time slots), and every line is a real border, so the browser places
        them on the same pixels as the header's dividers at any zoom level. */
     .row {
+      flex: 1 0 auto;
       display: grid;
       grid-template-columns: 96px 1fr 1fr 1fr;
       border-bottom: 1px solid var(--line);
@@ -499,8 +528,8 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 6px;
-      padding: 14px 8px;
+      gap: 5px;
+      padding: 10px 8px;
       background: #0e1430;
       font-family: var(--mono);
       font-weight: 700;
@@ -512,9 +541,11 @@
     .program {
       grid-column: 2 / 5;
       position: relative;
-      display: block;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
       border-left: 1px solid var(--line);
-      padding: 16px 52px 18px 22px;
+      padding: 10px 52px 12px 22px;
       text-decoration: none;
       background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), transparent);
       transition: background 0.15s ease;
@@ -646,11 +677,16 @@
       white-space: nowrap;
     }
 
+    /* On narrower desktops the description wraps onto more lines, so the TV is
+       tall enough without the speaker. */
+    @media (max-width: 1080px) {
+      .grille { display: none; }
+    }
+
     /* ---------- Phones and narrow screens: the TV with a remote under it ---------- */
 
     @media (max-width: 860px) {
       main.stage { grid-template-columns: 1fr; gap: 0; }
-      .tv { position: static; }
       .guide, .remote-hint { display: none; }
       .remote { display: block; }
     }
@@ -726,6 +762,7 @@
             <canvas class="static" id="static" width="160" height="120" aria-hidden="true"></canvas>
             <div class="osd" id="osd" aria-hidden="true">CH ---</div>
           </div>
+          <div class="grille" aria-hidden="true"></div>
           <div class="set-foot" aria-hidden="true">
             <span class="set-label">tvtime</span>
             <span class="set-controls">
@@ -740,10 +777,6 @@
           <div class="remote-label" aria-hidden="true"><span>CHANNELS</span><span>TAP TO TUNE</span></div>
           <div class="keys" id="keys"></div>
         </nav>
-
-        <p class="remote-hint">
-          <kbd>&uarr;</kbd> <kbd>&darr;</kbd> change channel &middot; <kbd>Enter</kbd> tune in &middot; type <kbd>1</kbd><kbd>0</kbd><kbd>2</kbd>
-        </p>
       </aside>
 
       <section class="guide" aria-labelledby="guide-title">
@@ -758,6 +791,10 @@
           <li class="guide-msg">Loading the guide...</li>
         </ul>
       </section>
+
+      <p class="remote-hint">
+        <kbd>&uarr;</kbd> <kbd>&darr;</kbd> change channel &middot; <kbd>Enter</kbd> tune in &middot; type <kbd>1</kbd><kbd>0</kbd><kbd>2</kbd>
+      </p>
     </main>
 
     <footer class="bottom">
@@ -930,6 +967,8 @@
 
       // ---------- Building the page from data.json ----------
 
+      // A project without a website of its own has no "url", and its GitHub page
+      // stands in for it: one GitHub button on the TV, and the guide row opens it.
       function buildPanel(p) {
         return el("div", { class: "panel" }, [
           el("img", { class: "screen-logo", src: p.logo, alt: "" }),
@@ -938,11 +977,11 @@
           el("p", { class: "screen-tagline", text: p.tagline }),
           el("p", { class: "screen-desc", text: p.description }),
           el("div", { class: "actions" }, [
-            el("a", { class: "btn btn-primary", href: p.url, target: "_blank", rel: "noopener" }, [
+            p.url ? el("a", { class: "btn btn-primary", href: p.url, target: "_blank", rel: "noopener" }, [
               document.createTextNode("Visit " + p.name + " "),
               el("span", { html: ARROW, style: "display:inline-flex" })
-            ]),
-            p.github ? el("a", { class: "btn btn-ghost", href: p.github, target: "_blank", rel: "noopener", html: GITHUB + " GitHub" }) : null
+            ]) : null,
+            p.github ? el("a", { class: "btn " + (p.url ? "btn-ghost" : "btn-primary"), href: p.github, target: "_blank", rel: "noopener", html: GITHUB + (p.url ? " GitHub" : " View on GitHub") }) : null
           ])
         ]);
       }
@@ -950,7 +989,7 @@
       var hoverTimer = null;
 
       function buildRow(p, i) {
-        var program = el("a", { class: "program", href: p.url, target: "_blank", rel: "noopener" }, [
+        var program = el("a", { class: "program", href: p.url || p.github, target: "_blank", rel: "noopener" }, [
           // The tags sit on the title line, like the HD and CC badges in a TV
           // guide, so each row stays two lines tall and the guide stays about
           // as tall as the TV.

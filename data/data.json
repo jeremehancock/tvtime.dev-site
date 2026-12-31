@@ -54,6 +54,16 @@
       "logo": "images/projects/clix.svg",
       "url": "https://clix.tvtime.dev",
       "github": "https://github.com/jeremehancock/CLIX"
+    },
+    {
+      "channel": 106,
+      "name": "Ludanta",
+      "tagline": "See what's playing right now",
+      "description": "A command-line tool that shows what's playing on your Plex and Jellyfin servers: who's watching, what they're watching and whether it's transcoding. One small script that covers movies, shows, music and live TV.",
+      "category": "Command-line tool",
+      "tags": ["Plex", "Jellyfin", "Bash"],
+      "logo": "images/projects/ludanta.svg",
+      "github": "https://github.com/jeremehancock/Ludanta"
     }
   ]
 }
